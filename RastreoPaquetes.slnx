@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RastreoPaquetes.Api/RastreoPaquetes.Api.csproj" />
+    <Project Path="src/RastreoPaquetes.Application/RastreoPaquetes.Application.csproj" />
+    <Project Path="src/RastreoPaquetes.Domain/RastreoPaquetes.Domain.csproj" />
+    <Project Path="src/RastreoPaquetes.Infrastructure/RastreoPaquetes.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RastreoPaquetes.Tests/RastreoPaquetes.Tests.csproj" />
+  </Folder>
+</Solution>
