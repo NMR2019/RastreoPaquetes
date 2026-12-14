@@ -2,6 +2,7 @@ using RastreoPaquetes.Application.DTOs;
 using RastreoPaquetes.Application.Interfaces;
 using RastreoPaquetes.Domain.Entities;
 using RastreoPaquetes.Domain.Enums;
+using RastreoPaquetes.Application.Exceptions;
 
 namespace RastreoPaquetes.Application.Services;
 public class SeguimientoService
@@ -92,12 +93,12 @@ public class SeguimientoService
         var empresa = await _empresaRepository.ObtenerPorCodigoAsync(codigoEmpresa.Trim().ToUpperInvariant(), cancellationToken);
 
         if (empresa is null || !empresa.Activa)
-            throw new InvalidOperationException("La empresa de envio no existe o se encuentra inactiva");
+            throw new KeyNotFoundException("La empresa de envio no existe o se encuentra inactiva");
 
         var paqueteExistente = await _paqueteRepository.ObtenerPorSeguimientoAsync(numeroSeguimiento.Trim(), empresa.Codigo, cancellationToken);
 
         if (paqueteExistente is not null)
-            throw new InvalidOperationException("El paquete ya se encuentra registrado");
+            throw new PaqueteDuplicadoException("El paquete ya se encuentra registrado");
 
         var paquete = new Paquete(numeroSeguimiento.Trim(), empresa.Id);
 
