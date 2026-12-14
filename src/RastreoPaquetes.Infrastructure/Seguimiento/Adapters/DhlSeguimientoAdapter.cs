@@ -16,14 +16,14 @@ public class DhlSeguimientoAdapter : IProveedorSeguimiento
                 Estado = TransitoStatus.Registered,
                 Ubicacion = "San Salvador",
                 Descripcion = "DHL ha registrado el envio.",
-                FechaEvento = DateTime.UtcNow.AddDays(-2)
+                FechaEvento = new DateTime(2026, 12, 10, 8, 0, 0, DateTimeKind.Utc)
             },
             new()
             {
                 Estado = TransitoStatus.InTransit,
                 Ubicacion = "Centro de Distribucion DHL",
                 Descripcion = "El paquete se encuentra en tránsito.",
-                FechaEvento = DateTime.UtcNow.AddDays(-1)
+                FechaEvento = new DateTime(2026, 12, 11, 10, 0, 0, DateTimeKind.Utc)
             }
         };
 

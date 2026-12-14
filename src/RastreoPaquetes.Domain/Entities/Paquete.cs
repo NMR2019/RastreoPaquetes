@@ -19,6 +19,25 @@ public class Paquete
         FechaCreacion = DateTime.UtcNow;
     }
 
+    public void AgregarTransito(TransitoPaquete transito)
+    {
+        if (EstadoActual == TransitoStatus.Delivered || EstadoActual == TransitoStatus.Returned)
+        {
+            throw new InvalidOperationException("El paquete ya tiene un estado final");
+        }
+
+        bool existe = HistorialTransitos.Any(t => t.Estado == transito.Estado && t.Ubicacion == transito.Ubicacion && t.Descripcion == transito.Descripcion && t.FechaEvento == transito.FechaEvento);
+
+        if (existe)
+            return;
+
+        HistorialTransitos.Add(transito);
+
+        var ultimoTransito = HistorialTransitos.OrderByDescending(t => t.FechaEvento).First();
+
+        EstadoActual = ultimoTransito.Estado;
+    }
+
     public int Id { get; private set; }
     public string NumeroSeguimiento { get; private set; } = string.Empty;
     public int EmpresaEnvioId { get; private set; }

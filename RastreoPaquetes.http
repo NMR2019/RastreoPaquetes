@@ -1,0 +1,12 @@
+### Registrar un paquete de DHL
+POST http://localhost:5238/api/Paquetes
+Content-Type: application/json
+
+{
+    "numeroSeguimiento": "DHL987654321",
+    "codigoEmpresa": "DHL"
+}
+
+### Obtener paquete por ID
+GET http://localhost:5238/api/Paquetes/2
+Accept: application/json

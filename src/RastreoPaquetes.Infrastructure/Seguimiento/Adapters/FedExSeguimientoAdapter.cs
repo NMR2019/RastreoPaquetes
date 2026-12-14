@@ -17,21 +17,21 @@ public class FedExSeguimientoAdapter : IProveedorSeguimiento
                 Estado = TransitoStatus.Registered,
                 Ubicacion = "Miami, Estados Unidos",
                 Descripcion = "FedEx ha recibido la información del envío",
-                FechaEvento = DateTime.UtcNow.AddDays(-3)
+                FechaEvento = new DateTime(2026, 12, 9, 9, 0, 0, DateTimeKind.Utc)
             },
             new()
             {
                 Estado = TransitoStatus.InTransit,
                 Ubicacion = "Centro de distribución de FedEx",
                 Descripcion = "El paquete esta siendo transportado",
-                FechaEvento = DateTime.UtcNow.AddDays(-2)
+                FechaEvento = new DateTime(2026, 12, 10, 11, 0, 0, DateTimeKind.Utc)
             },
             new()
             {
                 Estado = TransitoStatus.OutForDelivery,
                 Ubicacion = "San Salvador",
                 Descripcion = "El paquete salio para entrega",
-                FechaEvento = DateTime.UtcNow.AddHours(-2)
+                FechaEvento = new DateTime(2026, 12, 12, 8, 0, 0, DateTimeKind.Utc)
             }
         };
 
