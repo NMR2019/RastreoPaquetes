@@ -19,7 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\RastreoPaquetes.Api\RastreoPaquetes.Api.csproj" />
+    <ProjectReference Include="..\..\src\RastreoPaquetes.Domain\RastreoPaquetes.Domain.csproj" />
   </ItemGroup>
 
 </Project>
